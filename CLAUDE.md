@@ -11,7 +11,7 @@ Dados da Câmara dos Deputados (legislaturas 53–57, 2007–2026) e do TSE, usa
 | `dados/tse/` | Candidatos (gerais e municipais), votação por município, resumo do deputado federal (concentração, HHI, receitas). |
 | `dados/executivo/` | Proposições do Executivo desde 2007, com tramitações e relacionadas. |
 | `dados/gabinetes/` | Ministros por partido de Sarney a Lula 3 e índice de proporcionalidade (L5). Ver o README da pasta. |
-| *(fora do repo)* `$DATA_ROOT` | **Dados de emendas não ficam aqui.** Portal da Transparência, SIGA Brasil, SIOP, TransfereGov, Siconv, FNS e PNCP moram só no `DATA_ROOT` do projeto `emendas-parlamentares` (local ou `gs://`). As tabelas L6 consolidadas são lidas de `$DATA_ROOT/silver/l6/`; esquema em `analises/comum/emendas.py`. Este repositório guarda apenas dados da Câmara e do TSE. |
+| *(fora do repo)* `$DATA_ROOT` | **Dados de emendas não ficam aqui.** Portal da Transparência, SIGA Brasil, SIOP, TransfereGov, Siconv, FNS e PNCP moram só no `DATA_ROOT` do projeto `emendas-parlamentares` (local ou `gs://`). As tabelas L6 são lidas de `$DATA_ROOT/gold/emendas/` e `$DATA_ROOT/gold/dimensoes/` (caminhos em `config.L6_CAMINHOS`; esquema em `analises/comum/emendas.py`). Layout e donos de cada pasta: `emendas-parlamentares/docs/CONTRATO.md`. Este repositório guarda apenas dados da Câmara e do TSE. |
 | `docs/desenhos-de-pesquisa-fronteiras.md` | Os dez desenhos de pesquisa. É a referência conceitual de `analises/`. |
 | `analises/comum/` | Painéis e funções compartilhadas (P1–P4, gabinetes, TSE, emendas, estimação). |
 | `analises/<desenho>/` | Uma pasta por desenho: `PREREG.md`, `paineis.py`, `estimacao.py`, `test_validacao.py`. |
@@ -48,7 +48,7 @@ A coluna `fonte_orient_gov` guarda o nível usado. A especificação principal u
 
 **Ligação Câmara ↔ TSE:** `cpf_hash`. Para candidaturas de 2024, o TSE mascarou o CPF; use `nome_nasc_hash`, que concorda com o CPF em 97–98% dos casos anteriores. Sempre relate a taxa de ligação.
 
-**Emendas (L6):** autor ↔ deputado por nome normalizado e UF, com os ambíguos validados à mão (lista em `$DATA_ROOT/silver/l6/ligacao_manual.csv`). Valores deflacionados pelo IPCA e normalizados pela despesa discricionária do ano.
+**Emendas (L6):** autor ↔ deputado por nome normalizado e UF, com os ambíguos validados à mão (lista versionada no git do pipeline de emendas, que a publica no `DATA_ROOT`; ver CONTRATO.md §1.6). Valores deflacionados pelo IPCA e normalizados pela despesa discricionária do ano.
 
 ## Estimação
 

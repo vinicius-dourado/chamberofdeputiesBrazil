@@ -2,8 +2,9 @@
 
 Os dados de emendas (Portal da Transparência, SIGA Brasil, SIOP, TransfereGov, Siconv, FNS,
 PNCP) ficam SOMENTE no DATA_ROOT do projeto emendas-parlamentares, nunca neste repositório.
-Este módulo lê as tabelas consolidadas em ``$DATA_ROOT/silver/l6/<tabela>.parquet``
-(DATA_ROOT pode ser um diretório local ou ``gs://bucket/prefixo``). Sem DATA_ROOT, ou sem as
+Este módulo lê as tabelas consolidadas nos caminhos de ``config.L6_CAMINHOS``
+(``gold/emendas/`` e ``gold/dimensoes/``, conforme emendas-parlamentares/docs/CONTRATO.md;
+DATA_ROOT pode ser um diretório local ou ``gs://bucket/prefixo``). Sem DATA_ROOT, ou sem as
 tabelas, as funções levantam ``DadosAusentes`` e os testes marcados ``requer_l6`` são pulados.
 
 Esquema esperado (um parquet por tabela; nomes de colunas em minúsculas):
@@ -48,14 +49,14 @@ COLUNAS = {
 
 
 class DadosAusentes(FileNotFoundError):
-    """Os dados de emendas (L6) não estão disponíveis em $DATA_ROOT/silver/l6/."""
+    """Os dados de emendas (L6) não estão disponíveis no DATA_ROOT."""
 
 
 def caminho(nome):
     """URL/caminho da tabela L6 ``nome`` no DATA_ROOT, ou None se DATA_ROOT não estiver definido."""
     if not config.DATA_ROOT:
         return None
-    return f"{config.DATA_ROOT}/{config.EMENDAS_L6}/{nome}.parquet"
+    return f"{config.DATA_ROOT}/{config.L6_CAMINHOS[nome]}.parquet"
 
 
 def _existe(url):

@@ -13,11 +13,19 @@ RAIZ = Path(__file__).resolve().parents[2]
 DADOS = RAIZ / "dados"
 ANALISES = RAIZ / "analises"
 # Dados de emendas NÃO moram neste repositório: ficam no DATA_ROOT do projeto
-# emendas-parlamentares (diretório local ou bucket gs://). As tabelas L6 consolidadas
-# ficam em DATA_ROOT/silver/l6/. Sem DATA_ROOT definido, as funções de emendas.py
-# levantam DadosAusentes e os testes ``requer_l6`` são pulados.
+# emendas-parlamentares (diretório local ou bucket gs://), com o layout definido em
+# emendas-parlamentares/docs/CONTRATO.md. Sem DATA_ROOT definido, as funções de
+# emendas.py levantam DadosAusentes e os testes ``requer_l6`` são pulados.
 DATA_ROOT = os.environ.get("DATA_ROOT", "").rstrip("/") or None
-EMENDAS_L6 = "silver/l6"
+# onde cada tabela L6 mora no DATA_ROOT (CONTRATO.md §3)
+L6_CAMINHOS = {
+    "emendas": "gold/emendas/emendas",
+    "documentos": "gold/emendas/documentos",
+    "ligacao_autor": "gold/emendas/ligacao_autor",
+    "despesa_rp_mes": "gold/emendas/despesa_rp_mes",
+    "municipios_tse_ibge": "gold/dimensoes/municipio",
+    "ipca": "gold/dimensoes/ipca",
+}
 GABINETES = DADOS / "gabinetes"
 TSE = DADOS / "tse"
 EXECUTIVO = DADOS / "executivo"
