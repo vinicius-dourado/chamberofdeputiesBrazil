@@ -1,5 +1,10 @@
-"""Interface com os dados de emendas (lacuna L6). Enquanto dados/emendas/ estiver vazio, as
-funções levantam ``DadosAusentes`` e os testes marcados ``requer_l6`` são pulados.
+"""Interface com os dados de emendas (lacuna L6).
+
+Os dados de emendas (Portal da Transparência, SIGA Brasil, SIOP, TransfereGov, Siconv, FNS,
+PNCP) ficam SOMENTE no DATA_ROOT do projeto emendas-parlamentares, nunca neste repositório.
+Este módulo lê as tabelas consolidadas em ``$DATA_ROOT/silver/l6/<tabela>.parquet``
+(DATA_ROOT pode ser um diretório local ou ``gs://bucket/prefixo``). Sem DATA_ROOT, ou sem as
+tabelas, as funções levantam ``DadosAusentes`` e os testes marcados ``requer_l6`` são pulados.
 
 Esquema esperado (um parquet por tabela; nomes de colunas em minúsculas):
 
@@ -24,6 +29,8 @@ municipios_tse_ibge.parquet (correspondência de códigos; o TSE e o IBGE usam c
 
 ipca.parquet: mes:str (AAAA-MM), indice:float  (deflação)
 """
+from pathlib import Path
+
 import pandas as pd
 
 from . import config
@@ -41,18 +48,36 @@ COLUNAS = {
 
 
 class DadosAusentes(FileNotFoundError):
-    """Os dados de emendas (L6) ainda não estão em dados/emendas/."""
+    """Os dados de emendas (L6) não estão disponíveis em $DATA_ROOT/silver/l6/."""
+
+
+def caminho(nome):
+    """URL/caminho da tabela L6 ``nome`` no DATA_ROOT, ou None se DATA_ROOT não estiver definido."""
+    if not config.DATA_ROOT:
+        return None
+    return f"{config.DATA_ROOT}/{config.EMENDAS_L6}/{nome}.parquet"
+
+
+def _existe(url):
+    if url is None:
+        return False
+    if "://" in url:  # gs://, s3://...: precisa de fsspec (+ gcsfs para gs://)
+        import fsspec
+        fs, p = fsspec.core.url_to_fs(url)
+        return fs.exists(p)
+    return Path(url).exists()
 
 
 def disponivel(*nomes):
     nomes = nomes or ARQUIVOS
-    return all((config.EMENDAS / f"{n}.parquet").exists() for n in nomes)
+    return all(_existe(caminho(n)) for n in nomes)
 
 
 def ler(nome):
-    f = config.EMENDAS / f"{nome}.parquet"
-    if not f.exists():
-        raise DadosAusentes(f"{f} não existe. Lacuna L6: ver o esquema em analises/comum/emendas.py.")
+    f = caminho(nome)
+    if not _existe(f):
+        onde = f or "$DATA_ROOT (variável não definida)"
+        raise DadosAusentes(f"{onde} não existe. Lacuna L6: ver o esquema em analises/comum/emendas.py.")
     df = pd.read_parquet(f)
     faltam = COLUNAS[nome] - set(df.columns)
     if faltam:

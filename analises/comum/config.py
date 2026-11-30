@@ -4,6 +4,7 @@ Regra: toda data ou limiar que afete resultados mora aqui (ou no topo do script 
 com fonte. Choques com ``verificar=True`` ainda não foram conferidos em fonte primária e não
 podem entrar na especificação principal de nenhum PREREG até serem confirmados.
 """
+import os
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -11,7 +12,12 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 DADOS = RAIZ / "dados"
 ANALISES = RAIZ / "analises"
-EMENDAS = DADOS / "emendas"
+# Dados de emendas NÃO moram neste repositório: ficam no DATA_ROOT do projeto
+# emendas-parlamentares (diretório local ou bucket gs://). As tabelas L6 consolidadas
+# ficam em DATA_ROOT/silver/l6/. Sem DATA_ROOT definido, as funções de emendas.py
+# levantam DadosAusentes e os testes ``requer_l6`` são pulados.
+DATA_ROOT = os.environ.get("DATA_ROOT", "").rstrip("/") or None
+EMENDAS_L6 = "silver/l6"
 GABINETES = DADOS / "gabinetes"
 TSE = DADOS / "tse"
 EXECUTIVO = DADOS / "executivo"

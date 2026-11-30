@@ -7,3 +7,7 @@ dados/**/embeddings/*.npy
 # painéis derivados e resultados intermediários das análises (recriados pelos scripts)
 analises/**/cache/
 .pytest_cache/
+# dados de emendas moram SÓ no DATA_ROOT do projeto emendas-parlamentares (ver CLAUDE.md)
+dados/emendas/
+convenio_deputados.csv
+lda_autor_conv.csv
