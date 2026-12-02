@@ -8,8 +8,10 @@ Dados da Câmara dos Deputados (legislaturas 53–57, 2007–2026) e do TSE, usa
 |---|---|
 | `baixar_*.py`, `obter_*.py` (raiz) | Coleta. Geram `dados/legNN/*.parquet`, `dados/tse/`, `dados/executivo/`. Não edite os parquets à mão: corrija o script e regenere. |
 | `dados/legNN/` | Votos, votações, orientações, líderes, Mesa, deputados (com `deputados_exercicio`), proposições e autores. |
+| `dados/senado/` | Senadores (legislaturas 54–57) e filiações partidárias com datas (`baixar_senado.py`). |
 | `dados/tse/` | Candidatos (gerais e municipais), votação por município, resumo do deputado federal (concentração, HHI, receitas). |
 | `dados/executivo/` | Proposições do Executivo desde 2007, com tramitações e relacionadas. |
+| `publicar_dimensoes.py` | Publica `deputado`, `senador` e `filiacao` (partido com vigência, SCD2; regra em `analises/comum/filiacao.py`) em `$DATA_ROOT/gold/dimensoes/`. Rode depois de `baixar_legislatura.py` e `baixar_senado.py`. |
 | `dados/gabinetes/` | Ministros por partido de Sarney a Lula 3 e índice de proporcionalidade (L5). Ver o README da pasta. |
 | *(fora do repo)* `$DATA_ROOT` | **Dados de emendas não ficam aqui.** Portal da Transparência, SIGA Brasil, SIOP, TransfereGov, Siconv, FNS e PNCP moram só no `DATA_ROOT` do projeto `emendas-parlamentares` (local ou `gs://`). As tabelas L6 são lidas de `$DATA_ROOT/gold/emendas/` e `$DATA_ROOT/gold/dimensoes/` (caminhos em `config.L6_CAMINHOS`; esquema em `analises/comum/emendas.py`). Layout e donos de cada pasta: `emendas-parlamentares/docs/CONTRATO.md`. Este repositório guarda apenas dados da Câmara e do TSE. |
 | `docs/desenhos-de-pesquisa-fronteiras.md` | Os dez desenhos de pesquisa. É a referência conceitual de `analises/`. |

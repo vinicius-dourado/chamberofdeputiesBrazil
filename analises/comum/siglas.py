@@ -10,7 +10,7 @@ GRAFIA = {
     "União": "UNIÃO", "UNIAO": "UNIÃO", "Rede": "REDE", "REP": "REPUBLICANOS", "Republicanos": "REPUBLICANOS",
     "SD": "SOLIDARIEDADE", "Solidariedade": "SOLIDARIEDADE", "PATRI": "PATRIOTA", "Podemos": "PODE",
     "Cidadania": "CIDADANIA", "Novo": "NOVO", "Avante": "AVANTE", "PC do B": "PCdoB", "PCDOB": "PCdoB",
-    "S.PART.": "S.PART.", "sfp": "np", "ind": "np", "": "np", None: "np",
+    "S.PART.": "S.PART.", "S/Partido": "S.PART.", "S/PARTIDO": "S.PART.", "sfp": "np", "ind": "np", "": "np", None: "np",
 }
 
 # nome antigo -> nome atual (renomeação, mesmo registro partidário)
